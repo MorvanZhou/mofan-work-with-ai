@@ -16,24 +16,28 @@ For web-only AI chats without local Skill installation, copy `skills/mofan-work-
 
 ## Real-World Usage
 
-Just invoke `/mofan-work-with-ai` with plain language describing where you are stuck:
+Usually you are already mid-conversation with existing context. When you hit friction, no long prompt is needed — just invoke `/mofan-work-with-ai` with a few words and your AI picks up directly from the current context:
 
-1. **Vague idea or messy context**
-   - `"/mofan-work-with-ai I have a rough idea for a weekly report tool — interview me first before proposing anything"`
+1. **Vague idea or messy context** *(just shared a rough thought or a pile of files)*
+   - `"/mofan-work-with-ai interview me"`
+   - `"/mofan-work-with-ai which files?"`
    - Stops premature full plans, restates your goal, asks 3 crisp multiple-choice questions, and narrows context to the exact files/snippets needed.
-2. **Long, hard-to-read AI proposal**
-   - `"/mofan-work-with-ai Check the hidden assumptions in this plan first"`
-   - `"/mofan-work-with-ai Audit this plan against my acceptance criteria"`
-   - `"/mofan-work-with-ai Run an independent blind review on this proposal"` (dispatches a clean zero-history subagent when supported, or outputs a ready-to-paste blind-review prompt block for a fresh chat)
-   - `"/mofan-work-with-ai Cut this down to a minimal validation demo first"`
-3. **Long-running project forgetting rules or drifting**
-   - `"/mofan-work-with-ai Create a concise AGENTS.md for this project"` (capped at 30-60 lines, project-specific rules only, followed by a clean-chat verification prompt)
-   - `"/mofan-work-with-ai Trim and reorganize my bloated AGENTS.md"` (adds reasons on new rules, splits long specs into sub-files)
-4. **Compounding repeated workflows into Skills**
-   - `"/mofan-work-with-ai That workflow worked great — distill it into a project Skill"`
-   - `"/mofan-work-with-ai Generalize this project Skill into a reusable cross-project global Skill"` (strips project-specific paths/details, adds a pointer in your new project's `AGENTS.md` to avoid missed triggers, and supports feeding universal lessons back)
+2. **Long, hard-to-read AI proposal** *(AI just proposed a plan you want to verify)*
+   - `"/mofan-work-with-ai check assumptions"`
+   - `"/mofan-work-with-ai acceptance check"`
+   - `"/mofan-work-with-ai blind review"` (dispatches a clean zero-history subagent when supported, or outputs a ready-to-paste blind-review prompt block for a fresh chat)
+   - `"/mofan-work-with-ai minimal demo"`
+3. **Long-running project forgetting rules or drifting** *(in an active project or right after hitting a pitfall)*
+   - `"/mofan-work-with-ai create AGENTS.md"` (capped at 30-60 lines, project-specific rules only, followed by a clean-chat verification prompt)
+   - `"/mofan-work-with-ai add this pitfall to AGENTS.md"` (appends concise rule with a brief reason)
+   - `"/mofan-work-with-ai trim AGENTS.md"` (prunes stale rules, splits long specs into sub-files)
+4. **Compounding repeated workflows into Skills** *(right after a workflow clicks or a reusable lesson surfaces)*
+   - `"/mofan-work-with-ai distill into project Skill"`
+   - `"/mofan-work-with-ai scale this Skill"` (expands into `references/` / `scripts/` / `assets/` only when needed)
+   - `"/mofan-work-with-ai generalize to global Skill"` (strips project-specific paths/details and adds a pointer in your new project's `AGENTS.md` to avoid missed triggers)
+   - `"/mofan-work-with-ai backport to global Skill"` (feeds universal lessons back without polluting with project specifics)
 
-If you only type `/mofan-work-with-ai`, the skill inspects recent context or presents a 10-second 4-option triage menu.
+If you only type `/mofan-work-with-ai`, the skill inspects recent context to suggest the best next move, or presents a 10-second 4-option triage menu.
 
 ## Structure (Progressive Disclosure)
 
